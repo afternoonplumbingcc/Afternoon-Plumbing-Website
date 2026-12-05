@@ -11,11 +11,14 @@
   --hairline:rgba(22,41,58,.16);
   --hairline-strong:rgba(22,41,58,.3);
   --copper:#b35a10;
+  /* Text/icon usages of the accent; #9C530C passes AA on paper (5.14),
+     paper-deep (4.75) and card. #b35a10 stays background-only (white text). */
+  --copper-text:#9C530C;
   --copper-deep:#8a4708;
   --navy:#10222f;
   --navy-ink-soft:rgba(240,236,228,.78);
-  --display:"Sora",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --display:"Sora",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --body:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
 }
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -111,10 +114,11 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
   text-decoration:none;
   border:0;
   cursor:pointer;
-  white-space:nowrap;
   transition:background .15s ease;
 }
 .btn-call:hover{background:var(--copper-deep)}
+.topbar .btn-call{white-space:nowrap}
+.callbar .btn-call,.callbar .btn-email{white-space:nowrap}
 .btn-call svg{width:18px;height:18px;flex:0 0 auto}
 .btn-call-lg{padding:17px 30px;font-size:1.08rem}
 
@@ -133,7 +137,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
   font-weight:700;
   letter-spacing:.14em;
   text-transform:uppercase;
-  color:var(--copper);
+  color:var(--copper-text);
 }
 .hero h1{
   margin:0 0 20px;
@@ -145,7 +149,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 }
 .hero h1 em{
   font-style:normal;
-  color:var(--copper);
+  color:var(--copper-text);
 }
 .hero-lede{
   margin:0 0 28px;
@@ -192,7 +196,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 }
 .hero-fact svg{
   width:15px;height:15px;
-  color:var(--copper);
+  color:var(--copper-text);
   transform:translateY(2px);
 }
 .hero-fact strong{color:var(--ink);font-weight:700}
@@ -282,7 +286,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
   font-family:var(--display);
   font-weight:700;
   font-size:1.05rem;
-  color:var(--copper);
+  color:var(--copper-text);
 }
 .step h3{
   margin:10px 0 8px;
@@ -357,7 +361,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 }
 .proof-link:hover{color:var(--ink)}
 .stars{display:inline-flex;gap:3px;vertical-align:middle;flex:0 0 auto}
-.stars svg{width:16px;height:16px;fill:var(--copper)}
+.stars svg{width:16px;height:16px;fill:var(--copper-text)}
 
 /* ---------- recent work ---------- */
 .work{
@@ -475,7 +479,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
   font-family:var(--display);
   font-weight:400;
   font-size:1.5rem;
-  color:var(--copper);
+  color:var(--copper-text);
   line-height:1;
 }
 .faq-list details[open] summary::after{content:"\2212"}
@@ -526,7 +530,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
   font-weight:600;
   font-size:.98rem;
   text-decoration:none;
-  white-space:nowrap;
   transition:border-color .15s ease;
 }
 .btn-email:hover{border-color:#fff}
