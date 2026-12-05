@@ -223,8 +223,13 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 }
 .hero-caption{
   position:relative;
-  z-index:1;
-  margin:16px -18px 0 0;
+  z-index:2;
+  margin:30px 0 0;
+  width:fit-content;
+  max-width:100%;
+  background:var(--paper);
+  padding:6px 14px;
+  border-radius:10px;
   font-size:.85rem;
   color:var(--ink-soft);
   font-style:italic;
@@ -606,7 +611,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
   .hero-grid{grid-template-columns:1fr;gap:40px}
   .hero-photo{margin-top:0;max-width:30rem}
   .hero-photo::before{inset:14px -14px -14px 14px}
-  .hero-caption{margin-right:14px}
   .hero h1{font-size:clamp(2.1rem,8.4vw,2.9rem)}
   .quotes{grid-template-columns:1fr}
   .quote:nth-child(3){grid-column:auto}
