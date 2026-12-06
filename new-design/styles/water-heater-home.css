@@ -266,12 +266,11 @@ body.nd-homepage-match .nd-hm-eyebrow{
   margin:0;
 }
 /* Hero photo.
-   The source is a 591x1280 portrait shot of a freshly piped water heater.
-   The old frame was a 592x500 landscape slice, which showed only 39 percent
-   of the photo and cut the tank in half. A 3:4 frame shows about 62 percent
-   of the photo and keeps the tank, its label, the control panel, and the
-   pipework above it in view. The crop is anchored a little below centre so
-   the tank body stays in frame. */
+   The source is a very tall (1600x3464) portrait shot of a Rheem heat
+   pump water heater set on a new pan with the Afternoon Plumbing label on
+   the shell. The 3:4 frame keeps the tank, its display panel, and the
+   copper pipework above it in view; the crop is anchored a little above
+   centre so the panel and label stay in frame. */
 .nd-hm-hero-photo{
   position:relative;
 }
@@ -280,7 +279,7 @@ body.nd-homepage-match .nd-hm-eyebrow{
   height:auto;
   aspect-ratio:3/4;
   object-fit:cover;
-  object-position:50% 50%;
+  object-position:50% 42%;
   border-radius:var(--home-r-card);
   display:block;
 }
@@ -1125,4 +1124,91 @@ body.nd-homepage-match .nd-hm-eyebrow{
   .nd-hm-reviews-head h2{font-size:26px}
   .nd-hm-cta-inner h2{font-size:24px}
   .nd-hm-map-grid h2{font-size:24px}
+}
+
+/* ---------- Real jobs section and town list updates (added 2026-12-06) ---------- */
+/* Job photo grid: before/after pair, a wide evidence photo, one install
+   photo, and a gallery link card. Flat photo cards, same border system as
+   the town cards. */
+.nd-hm-jobs-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:var(--home-grid-gap);
+}
+.nd-hm-job-card{margin:0;min-width:0}
+.nd-hm-job-card a{
+  display:block;
+  position:relative;
+  text-decoration:none;
+  color:inherit;
+}
+.nd-hm-job-card img{
+  width:100%;
+  height:auto;
+  aspect-ratio:4/5;
+  object-fit:cover;
+  object-position:50% 55%;
+  border-radius:var(--home-r-sm);
+  display:block;
+  background:var(--home-navy-deep);
+}
+.nd-hm-job-card .nd-hm-job-wide{grid-column:1/-1}
+.nd-hm-job-wide img{aspect-ratio:21/9;object-position:50% 42%}
+.nd-hm-bntag{
+  position:absolute;
+  z-index:2;
+  top:12px;
+  left:12px;
+  padding:5px 12px;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+  color:#fff;
+}
+.nd-hm-bntag-before{background:var(--home-navy-deep)}
+.nd-hm-bntag-after{background:var(--home-accent-fill)}
+.nd-hm-job-card figcaption{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px 12px;
+  padding-top:12px;
+  font-size:14px;
+  line-height:1.5;
+  color:var(--home-muted);
+}
+.nd-hm-job-cap-t{font-weight:600;color:var(--home-ink,#29333d);flex-basis:100%}
+.nd-hm-job-cap-link{font-weight:600;color:var(--home-accent-text)}
+.nd-hm-job-card a:hover .nd-hm-job-cap-link{text-decoration:underline}
+.nd-hm-job-more{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:8px;
+  padding:24px;
+  background:var(--home-white);
+  border:1px solid var(--home-line);
+  border-radius:var(--home-r-sm);
+  text-decoration:none;
+}
+.nd-hm-job-more span:first-child{
+  font-family:var(--home-display);
+  font-size:20px;
+  font-weight:700;
+  color:var(--home-navy);
+  letter-spacing:-.02em;
+}
+.nd-hm-job-more{transition:border-color .2s ease}
+.nd-hm-job-more:hover{border-color:var(--home-navy)}
+.nd-hm-town-more{
+  margin:20px 0 0;
+  max-width:74ch;
+  font-size:15px;
+  line-height:1.6;
+  color:var(--home-muted);
+}
+@media (max-width:767px){
+  .nd-hm-jobs-grid{grid-template-columns:1fr;gap:24px}
+  .nd-hm-job-wide img{aspect-ratio:16/9}
 }

@@ -626,3 +626,100 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 @media (min-width:768px){
   body{padding-bottom:0}
 }
+
+/* ---------- before/after tags, decide, family (added 2026-12-06) ---------- */
+.work-ba figure a{position:relative;display:block}
+.bntag{
+  position:absolute;
+  z-index:2;
+  top:12px;
+  left:12px;
+  padding:5px 12px;
+  border-radius:999px;
+  font-size:.78rem;
+  font-weight:800;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  background:var(--navy);
+  color:#fff;
+}
+.bntag-after{background:var(--copper);color:#fff}
+
+.decide{
+  background:var(--card);
+  border-top:1px solid var(--hairline);
+  border-bottom:1px solid var(--hairline);
+  padding:76px 0 84px;
+}
+.decide-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:40px;
+}
+.decide-card{
+  background:var(--paper);
+  border:1px solid var(--hairline);
+  border-radius:14px;
+  padding:28px 26px 30px;
+}
+.decide-card .eyebrow{margin-top:0}
+.decide-card h2{
+  margin:4px 0 18px;
+  font-family:var(--display);
+  font-size:clamp(1.35rem,2vw,1.7rem);
+  letter-spacing:-.02em;
+  font-weight:800;
+}
+.decide-list{
+  margin:0;
+  padding:0;
+  list-style:none;
+  display:grid;
+  gap:14px;
+  font-size:.98rem;
+  color:var(--ink-soft);
+}
+.decide-list strong{color:var(--ink)}
+.decide-list li{
+  padding-left:20px;
+  position:relative;
+}
+.decide-list li::before{
+  content:"";
+  position:absolute;
+  left:2px;
+  top:.55em;
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:var(--copper);
+}
+
+.family{
+  background:var(--navy);
+  color:var(--navy-ink-soft);
+  padding:64px 0 72px;
+}
+.family h2{
+  margin:4px 0 16px;
+  font-family:var(--display);
+  font-size:clamp(1.7rem,2.6vw,2.2rem);
+  letter-spacing:-.02em;
+  font-weight:800;
+  color:#fff;
+}
+.family p{
+  max-width:44rem;
+  margin:0 0 14px;
+  font-size:1rem;
+}
+.family-note{
+  font-size:.9rem;
+  font-weight:700;
+  color:#fff;
+}
+@media (max-width:767px){
+  .decide-grid{grid-template-columns:1fr;gap:28px}
+  .work-ba{gap:28px}
+  .family{padding:56px 0 64px}
+}
