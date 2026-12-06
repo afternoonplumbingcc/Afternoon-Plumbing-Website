@@ -1212,3 +1212,9 @@ body.nd-homepage-match .nd-hm-eyebrow{
   .nd-hm-jobs-grid{grid-template-columns:1fr;gap:24px}
   .nd-hm-job-wide img{aspect-ratio:16/9}
 }
+/* Phone digits stay out of the topbar call button. Squeeze the longer
+   text label so the mobile header still fits. */
+@media (max-width:640px){
+  body.nd-homepage-match .site-nav-call{padding:8px 10px}
+  body.nd-homepage-match .site-nav-call span{font-size:12px}
+}
