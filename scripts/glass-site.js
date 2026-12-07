@@ -351,6 +351,11 @@
   // from another script queues safely instead of throwing.  The tag scripts
   // themselves are deferred until the visitor first interacts with the page,
   // so they never compete with page content for bandwidth on first paint.
+  //
+  // GATE: the tag scripts fire only on the production host outside the
+  // design sandbox. Previewing any page locally (127.0.0.1, other hosts) or
+  // opening a /new-design/ draft must not transmit visitor, agent, or test
+  // activity to third-party analytics servers, so the stubs stay inert there.
   window.dataLayer = window.dataLayer || [];
   window.gtag = window.gtag || function(){ window.dataLayer.push(arguments); };
   if(!window.fbq){
@@ -364,7 +369,12 @@
     })(window);
   }
 
-  if(!window.__afternoonTrackingLoaded){
+  const anaHost = (location.hostname || '').replace(/^www\./, '');
+  const anaPath = (location.pathname || '/').replace(/\/+$/, '');
+  const analyticsAllowed = (anaHost === 'afternoonplumbing.com')
+    && (anaPath.indexOf('/new-design') !== 0);
+
+  if(analyticsAllowed && !window.__afternoonTrackingLoaded){
     window.__afternoonTrackingLoaded = true;
 
     const loadTracking = ()=>{
