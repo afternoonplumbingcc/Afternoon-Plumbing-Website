@@ -36,7 +36,7 @@
   var cards = Array.prototype.slice.call(track.querySelectorAll('.nd-hm-review-card'));
   if (!cards.length) return;
 
-  var INTERVAL = 3000;
+  var INTERVAL = 5000;
   var SETTLE = 420;
 
   /* State.

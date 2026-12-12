@@ -705,55 +705,53 @@ body.nd-homepage-match .nd-hm-eyebrow{
   flex-wrap:wrap;
 }
 
-/* Arrow reveal.
-   The arrows stay out of the way until the reader reaches for them.
-   They are faded out with opacity, never display:none, so they stay in the
-   tab order and can still be reached with a keyboard. Hovering the carousel
-   (track or control row) fades them back in, and :focus-within fades them in
-   for keyboard users who tab into the carousel without a pointer. */
-.nd-hm-review-carousel-ready .nd-hm-review-arrow{
+/* Control reveal.
+   The controls stay out of the way until the reader reaches for them.
+   They are faded out with opacity, never display:none, so they stay in
+   the tab order and can still be reached with a keyboard. Hovering the
+   carousel (track or control row) fades them back in, and :focus-within
+   fades them in for keyboard users who tab into the carousel without a
+   pointer. */
+.nd-hm-review-carousel-ready .nd-hm-review-btn{
   opacity:0;
   transition:opacity .25s ease,background .2s ease,color .2s ease;
 }
-.nd-hm-review-carousel-ready:hover .nd-hm-review-arrow,
-.nd-hm-review-carousel-ready:focus-within .nd-hm-review-arrow{
+.nd-hm-review-carousel-ready:hover .nd-hm-review-btn,
+.nd-hm-review-carousel-ready:focus-within .nd-hm-review-btn{
   opacity:1;
 }
-.nd-hm-review-carousel-ready:hover .nd-hm-review-arrow:disabled,
-.nd-hm-review-carousel-ready:focus-within .nd-hm-review-arrow:disabled{
+.nd-hm-review-carousel-ready:hover .nd-hm-review-btn:disabled,
+.nd-hm-review-carousel-ready:focus-within .nd-hm-review-btn:disabled,
+.nd-hm-review-carousel-ready .nd-hm-review-btn[aria-disabled="true"]{
   opacity:.45;
 }
-/* Touch screens have no hover, so the arrows stay visible there. They are
+/* Touch screens have no hover, so the controls stay visible there. They are
    still only faded in and out with a transition everywhere else. */
 @media (hover:none){
-  .nd-hm-review-carousel-ready .nd-hm-review-arrow{
+  .nd-hm-review-carousel-ready .nd-hm-review-btn{
     opacity:1;
   }
-  .nd-hm-review-carousel-ready .nd-hm-review-arrow:disabled{
+  .nd-hm-review-carousel-ready .nd-hm-review-btn:disabled{
     opacity:.45;
   }
 }
 
-/* Pause and play toggle. Same flat treatment as the arrows: white fill,
-   1px navy border, no glass, no gradient, no shadow. */
+/* Pause and play toggle. Same flat square treatment as the arrows: white
+   fill, 1px navy border, icon only, same quiet footprint. */
 .nd-hm-review-btn.nd-hm-review-toggle{
-  width:auto;
+  width:48px;
   min-width:48px;
   height:48px;
-  gap:8px;
-  padding:0 16px;
-  font-family:var(--home-body);
-  font-size:14px;
-  font-weight:600;
-  letter-spacing:0;
-  white-space:nowrap;
+  gap:0;
+  padding:0;
+  font-family:var(--home-display);
+}
+.nd-hm-review-toggle-icon{
+  flex:0 0 auto;
 }
 .nd-hm-review-btn.nd-hm-review-toggle:hover{
   background:var(--home-navy);
   color:#fff;
-}
-.nd-hm-review-toggle-icon{
-  flex:0 0 auto;
 }
 .nd-hm-review-icon-play{
   display:none;
@@ -776,7 +774,7 @@ body.nd-homepage-match .nd-hm-eyebrow{
   /* Reduced motion means no automatic rotation, so the pause control has
      nothing to pause. It stays visible but reads as unavailable, which the
      .nd-hm-review-toggle[aria-disabled="true"] rule above already covers. */
-  .nd-hm-review-carousel-ready .nd-hm-review-arrow{
+  .nd-hm-review-carousel-ready .nd-hm-review-btn{
     transition:opacity .25s ease;
   }
 }
@@ -1024,13 +1022,6 @@ body.nd-homepage-match .site-footer-shared .footer-service-area-note{
     width:44px;
     height:44px;
   }
-  .nd-hm-review-btn.nd-hm-review-toggle{
-    width:auto;
-    min-width:44px;
-    height:44px;
-    padding:0 12px;
-    font-size:13px;
-  }
   /* The Google reviews link stacks under the header text on small screens. */
   .nd-hm-reviews-head{
     align-items:flex-start;
@@ -1188,6 +1179,12 @@ body.nd-homepage-match .site-footer-shared .footer-service-area-note{
   background:var(--home-navy-deep);
 }
 .nd-hm-job-wide img{aspect-ratio:21/9;object-position:50% 42%}
+/* Before/After tags anchor to the card itself; the old clickable
+   wrapper anchor is gone, so the figure must provide the positioning
+   context. */
+.nd-hm-job-card{
+  position:relative;
+}
 .nd-hm-bntag{
   position:absolute;
   z-index:2;
@@ -1267,6 +1264,91 @@ body.nd-homepage-match .site-footer-shared .footer-service-area-note{
   .nd-hm-jobs-grid{grid-template-columns:1fr;gap:24px}
   .nd-hm-job-wide img{aspect-ratio:16/9}
 }
+/* ---------- Plain-content revision (2026-12-12) ---------- */
+/* Replacement walkthrough: prose on the left, a flat signs card on the
+   right. Collapses to one column under 900px. */
+.nd-hm-walk{
+  display:grid;
+  grid-template-columns:7fr 5fr;
+  gap:32px;
+  align-items:start;
+  margin:0 0 44px;
+}
+.nd-hm-walk-copy p{
+  margin:0 0 16px;
+  font-size:16px;
+  line-height:1.7;
+  color:var(--home-muted);
+  max-width:70ch;
+}
+.nd-hm-walk-copy p:last-of-type{margin-bottom:0}
+.nd-hm-signs-card{
+  background:var(--home-white);
+  border:1px solid var(--home-line);
+  border-radius:var(--home-r-xs);
+  padding:24px;
+}
+.nd-hm-signs-card h3{
+  font-family:var(--home-display);
+  font-size:20px;
+  font-weight:700;
+  color:var(--home-navy);
+  letter-spacing:-.02em;
+  margin:0 0 14px;
+}
+.nd-hm-signs-list{
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:grid;
+  gap:10px;
+}
+.nd-hm-signs-list li{
+  display:flex;
+  gap:10px;
+  font-size:14.5px;
+  line-height:1.55;
+  color:var(--home-muted);
+}
+.nd-hm-signs-list li::before{
+  content:"";
+  flex:0 0 auto;
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:var(--home-accent-soft);
+  margin-top:7px;
+}
+@media (max-width:900px){
+  .nd-hm-walk{grid-template-columns:1fr;gap:20px}
+}
+/* Sparse link lines that replaced the town card wall and the long
+   service list. Match the accent link treatment used in the head. */
+.nd-hm-town-inline,
+.nd-hm-town-more,
+.nd-hm-jobs-foot,
+.nd-hm-service-foot{
+  margin:20px 0 0;
+  font-size:15px;
+  line-height:1.6;
+  color:var(--home-muted);
+  max-width:74ch;
+}
+.nd-hm-town-inline a,
+.nd-hm-town-more a,
+.nd-hm-jobs-foot a,
+.nd-hm-walk-copy a{
+  color:var(--home-accent-text);
+  font-weight:600;
+  text-decoration:none;
+}
+.nd-hm-town-inline a:hover,.nd-hm-town-inline a:focus-visible,
+.nd-hm-town-more a:hover,.nd-hm-town-more a:focus-visible,
+.nd-hm-jobs-foot a:hover,.nd-hm-jobs-foot a:focus-visible,
+.nd-hm-walk-copy a:hover,.nd-hm-walk-copy a:focus-visible{
+  text-decoration:underline;
+}
+
 /* Phone digits stay out of the topbar call button. Squeeze the longer
    text label so the mobile header still fits. */
 /* ---------- Touch targets and mobile call label (page-scoped) ---------- */
