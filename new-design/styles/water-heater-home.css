@@ -899,6 +899,24 @@ body.nd-homepage-match .nd-hm-eyebrow{
   line-height:1.7;
   color:var(--home-muted);
 }
+/* Centered button under the FAQ list, replacing an inline style on the page. */
+.nd-hm-faq-cta{
+  text-align:center;
+  margin-top:32px;
+}
+/* The skip-link jumps here. A tabindex=-1 focus target shows no ring. */
+body.nd-homepage-match main:focus{
+  outline:none;
+}
+/* Stranded single words wrap alone at the end of long footer link labels
+   ("well / water", "system / replacement"). This page keeps the shared
+   footer markup but lets its link text wrap prettily, scoped to this page
+   through the body class so glass-site.css still controls the footer on
+   production pages. */
+body.nd-homepage-match .site-footer-shared .footer-links li,
+body.nd-homepage-match .site-footer-shared .footer-service-area-note{
+  text-wrap:pretty;
+}
 
 /* Closing CTA band: navy, matching the homepage dark sections.
    The heading is white. The body heading rule carries the body class and
@@ -1136,6 +1154,14 @@ body.nd-homepage-match .nd-hm-eyebrow{
   gap:var(--home-grid-gap);
 }
 .nd-hm-job-card{margin:0;min-width:0}
+/* The wide evidence card is the figure itself (class on the same element),
+   so it spans both grid columns. The old descendant selector
+   .nd-hm-job-card .nd-hm-job-wide required a nested element that never
+   existed, so the wide photo sat in one half column at a 21:9 crop with a
+   hole beside it, above ~768px. */
+.nd-hm-job-card.nd-hm-job-wide{
+  grid-column:1 / -1;
+}
 .nd-hm-job-card a{
   display:block;
   position:relative;
@@ -1152,7 +1178,6 @@ body.nd-homepage-match .nd-hm-eyebrow{
   display:block;
   background:var(--home-navy-deep);
 }
-.nd-hm-job-card .nd-hm-job-wide{grid-column:1/-1}
 .nd-hm-job-wide img{aspect-ratio:21/9;object-position:50% 42%}
 .nd-hm-bntag{
   position:absolute;
