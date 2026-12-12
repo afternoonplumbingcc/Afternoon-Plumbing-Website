@@ -488,6 +488,15 @@ body.nd-homepage-match .nd-hm-eyebrow{
   line-height:1.65;
   color:var(--home-muted);
 }
+/* The section intro now links its promised shortcut to the estimate form. */
+.nd-hm-head p a{
+  color:var(--home-accent-text);
+  font-weight:600;
+  text-decoration:none;
+}
+.nd-hm-head p a:hover,.nd-hm-head p a:focus-visible{
+  text-decoration:underline;
+}
 .nd-hm-head-left{
   text-align:left;
   margin-left:0;
@@ -1206,6 +1215,17 @@ body.nd-homepage-match .site-footer-shared .footer-service-area-note{
 .nd-hm-job-cap-t{font-weight:600;color:var(--home-ink,#29333d);flex-basis:100%}
 .nd-hm-job-cap-link{font-weight:600;color:var(--home-accent-text)}
 .nd-hm-job-card a:hover .nd-hm-job-cap-link{text-decoration:underline}
+/* Caption is a direct child of figure again (valid HTML). The caption
+   link keeps the whole caption clickable to the same job report, so the
+   flex layout moves onto that anchor. */
+.nd-hm-job-card figcaption a{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px 12px;
+  width:100%;
+  color:inherit;
+  text-decoration:none;
+}
 .nd-hm-job-more{
   display:flex;
   flex-direction:column;
@@ -1233,12 +1253,30 @@ body.nd-homepage-match .site-footer-shared .footer-service-area-note{
   line-height:1.6;
   color:var(--home-muted);
 }
+/* Town-more carries the section's real contact links now: no digits, the
+   call and email words are the links. */
+.nd-hm-town-more a{
+  color:var(--home-accent-text);
+  font-weight:600;
+  text-decoration:none;
+}
+.nd-hm-town-more a:hover,.nd-hm-town-more a:focus-visible{
+  text-decoration:underline;
+}
 @media (max-width:767px){
   .nd-hm-jobs-grid{grid-template-columns:1fr;gap:24px}
   .nd-hm-job-wide img{aspect-ratio:16/9}
 }
 /* Phone digits stay out of the topbar call button. Squeeze the longer
    text label so the mobile header still fits. */
+/* ---------- Touch targets and mobile call label (page-scoped) ---------- */
+/* Menu button meets the 44px touch target on this page only; glass-site.css
+   still controls the shared header everywhere else. */
+body.nd-homepage-match .site-nav-menu-btn{
+  width:44px;
+  height:44px;
+}
+
 @media (max-width:640px){
   body.nd-homepage-match .site-nav-call{padding:8px 10px}
   body.nd-homepage-match .site-nav-call span{font-size:12px}
