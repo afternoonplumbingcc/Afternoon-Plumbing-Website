@@ -1363,3 +1363,384 @@ body.nd-homepage-match .site-nav-menu-btn{
   body.nd-homepage-match .site-nav-call{padding:8px 10px}
   body.nd-homepage-match .site-nav-call span{font-size:12px}
 }
+
+/* ---------- Fun revision (2026-12-12): playful but flat ---------- */
+/* Design rules honored here: flat treatments, 1px borders, homepage tokens,
+   no glass, all motion decorative and killed by the page's global
+   prefers-reduced-motion rule. No prices, no digits for contact. */
+
+/* Hero accent bar: a short warm rule under the H1, so the hero reads
+   headline, color pop, lede, buttons. */
+.nd-hm-hero-accent{
+  width:76px;
+  height:6px;
+  border-radius:999px;
+  background:linear-gradient(90deg,var(--home-accent,#e67e22) 0%,#e8a04c 100%);
+  margin:0 0 20px;
+}
+/* Hero photo gets one soft shadow for lift, matching the stat cards. */
+.nd-hm-hero-figure .nd-hm-hero-photo,
+.nd-hm-hero-photo{
+  border-radius:var(--home-r-card);
+}
+.nd-hm-hero-figure img,
+.nd-hm-hero-photo > img:first-child{
+  box-shadow:0 20px 44px #1a3a5c1f;
+}
+/* Stat cards lift a touch on hover. */
+.nd-hm-stat{
+  transition:transform .25s ease,box-shadow .25s ease;
+}
+.nd-hm-stat-years:hover,
+.nd-hm-stat-rating:hover{
+  transform:translateY(-3px);
+  box-shadow:0 10px 26px #1a3a5c2b;
+}
+
+/* Replacement day timeline: four numbered flat cards in a row, dropping
+   to two, then one column. Number badges overlap the top edge. */
+.nd-hm-timeline-block{
+  margin:36px 0 48px;
+}
+/* Scoped with the body class so this margin outranks the global body
+   heading rule (body.nd-homepage-match main h3{margin:0}). */
+body.nd-homepage-match .nd-hm-tl-head{
+  font-family:var(--home-display);
+  font-size:22px;
+  font-weight:700;
+  color:var(--home-navy);
+  letter-spacing:-.03em;
+  margin:0 0 22px;
+}
+.nd-hm-timeline{
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:26px 20px;
+}
+.nd-hm-timeline li{
+  position:relative;
+  padding:28px 18px 18px;
+  background:var(--home-surface);
+  border:1px solid var(--home-line);
+  border-radius:var(--home-r-sm);
+  min-width:0;
+  transition:border-color .2s ease,transform .25s ease;
+}
+.nd-hm-timeline li:hover{
+  border-color:var(--home-navy);
+  transform:translateY(-3px);
+}
+.nd-hm-tl-num{
+  position:absolute;
+  top:-15px;
+  left:18px;
+  width:32px;
+  height:32px;
+  border-radius:50%;
+  background:var(--home-navy);
+  color:#fff;
+  font-family:var(--home-display);
+  font-size:15px;
+  font-weight:700;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 6px 14px #1a3a5c33;
+}
+.nd-hm-tl-title{
+  font-family:var(--home-display);
+  font-size:16px;
+  font-weight:700;
+  color:var(--home-navy);
+  letter-spacing:-.02em;
+  margin:0 0 8px;
+  line-height:1.3;
+}
+.nd-hm-timeline li p:not(.nd-hm-tl-title){
+  font-size:14.5px;
+  line-height:1.6;
+  color:var(--home-muted);
+  margin:0;
+}
+@media (max-width:900px){
+  .nd-hm-timeline{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:560px){
+  .nd-hm-timeline{grid-template-columns:1fr;gap:30px}
+  .nd-hm-timeline-block{margin:28px 0 40px}
+  /* The heading wraps to two lines here, and the first badge hangs 15px
+     above the card, so the heading needs more clearance than the 22px
+     desktop margin. Same body prefix keeps the cascade in order. */
+  body.nd-homepage-match .nd-hm-tl-head{margin:0 0 34px}
+}
+
+/* Before / after wipe card. The after photo is the base layer; the before
+   photo sits in a wipe layer clipped from the right edge by --nd-ba. The
+   invisible range input floats over the whole stage: pointer users drag
+   anywhere, keyboard users get native range semantics. */
+.nd-hm-job-card.nd-hm-job-span{
+  grid-column:1 / -1;
+}
+.nd-hm-ba-stage{
+  position:relative;
+  aspect-ratio:16/9;
+  border-radius:var(--home-r-sm);
+  overflow:hidden;
+  background:var(--home-navy-deep);
+  border:1px solid var(--home-line);
+}
+.nd-hm-ba-img{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:50% 55%;
+  display:block;
+}
+.nd-hm-ba-wipe{
+  position:absolute;
+  inset:0;
+  clip-path:inset(0 calc(100% - var(--nd-ba,50%)) 0 0);
+}
+.nd-hm-ba-wipe .nd-hm-ba-img{
+  object-position:50% 55%;
+}
+.nd-hm-ba-divider{
+  position:absolute;
+  top:0;
+  bottom:0;
+  left:var(--nd-ba,50%);
+  width:3px;
+  background:rgba(255,255,255,.92);
+  box-shadow:0 0 10px rgba(15,36,56,.55);
+  transform:translateX(-50%);
+  pointer-events:none;
+}
+.nd-hm-ba-handle{
+  position:absolute;
+  top:50%;
+  left:var(--nd-ba,50%);
+  transform:translate(-50%,-50%);
+  width:46px;
+  height:46px;
+  border-radius:50%;
+  background:#fff;
+  color:var(--home-navy);
+  border:3px solid var(--home-navy);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 8px 20px rgba(15,36,56,.4);
+  pointer-events:none;
+  transition:transform .2s ease;
+}
+.nd-hm-ba-stage:hover .nd-hm-ba-handle{
+  transform:translate(-50%,-50%) scale(1.08);
+}
+.nd-hm-ba-range{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  margin:0;
+  opacity:0;
+  cursor:ew-resize;
+  -webkit-appearance:none;
+  appearance:none;
+  z-index:3;
+}
+/* Keyboard-only ring: :has(:focus-visible) avoids leaving a bright ring
+   behind for a mouse user who just finished a drag. */
+.nd-hm-ba-stage:has(input:focus-visible){
+  outline:3px solid var(--home-accent-text);
+  outline-offset:3px;
+}
+@supports not selector(:has(*)){
+  .nd-hm-ba-stage:focus-within{
+    outline:3px solid var(--home-accent-text);
+    outline-offset:3px;
+  }
+}
+.nd-hm-ba .nd-hm-bntag-right{
+  left:auto;
+  right:12px;
+}
+@media (max-width:767px){
+  .nd-hm-ba-stage{aspect-ratio:4/5}
+  .nd-hm-ba-handle{width:42px;height:42px}
+}
+/* Photo hover: the remaining job photos lift slightly with a deeper
+   border, consistent with the town cards. */
+.nd-hm-job-card > img,
+.nd-hm-job-wide > img{
+  transition:transform .25s ease,box-shadow .25s ease;
+}
+.nd-hm-job-wide{overflow:hidden;border-radius:var(--home-r-sm)}
+.nd-hm-job-wide:hover > img{
+  transform:scale(1.015);
+  box-shadow:0 16px 34px #1a3a5c22;
+}
+@media (prefers-reduced-motion:reduce){
+  .nd-hm-stat-years:hover,
+  .nd-hm-stat-rating:hover,
+  .nd-hm-timeline li:hover{transform:none}
+  .nd-hm-ba-stage:hover .nd-hm-ba-handle{transform:translate(-50%,-50%)}
+  .nd-hm-job-wide:hover > img{transform:none}
+}
+
+/* Tank / tankless / heat pump comparison. No-JS default: three stacked
+   flat panels, every fact in the DOM. With JS: pill tabs, one panel. */
+.nd-hm-compare{
+  max-width:64rem;
+  margin:0 auto;
+}
+/* The tab row only exists for readers with JavaScript; without it the
+   stacked panels carry their own headings. */
+.nd-hm-compare:not(.nd-hm-compare-ready) .nd-hm-compare-tabs{
+  display:none;
+}
+.nd-hm-compare-tabs{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:10px;
+  margin:0 0 24px;
+}
+.nd-hm-compare-tab{
+  padding:12px 24px;
+  border-radius:999px;
+  border:1px solid var(--home-line);
+  background:var(--home-white);
+  color:var(--home-navy);
+  font-family:var(--home-body);
+  font-size:15px;
+  font-weight:600;
+  cursor:pointer;
+  transition:background .2s ease,color .2s ease,border-color .2s ease,transform .2s ease;
+}
+.nd-hm-compare-tab:hover{
+  border-color:var(--home-navy);
+}
+.nd-hm-compare-tab[aria-selected="true"]{
+  background:var(--home-navy);
+  border-color:var(--home-navy);
+  color:#fff;
+}
+.nd-hm-compare-tab:focus-visible{
+  outline:3px solid var(--home-accent-text);
+  outline-offset:3px;
+}
+.nd-hm-compare-panel{
+  background:var(--home-white);
+  border:1px solid var(--home-line);
+  border-radius:var(--home-r-card);
+  padding:28px 28px 24px;
+}
+.nd-hm-compare-panel[hidden]{
+  display:none;
+}
+.nd-hm-compare:not(.nd-hm-compare-ready) .nd-hm-compare-panel + .nd-hm-compare-panel{
+  margin-top:16px;
+}
+body.nd-homepage-match .nd-hm-compare-panel h3{
+  font-family:var(--home-display);
+  font-size:22px;
+  font-weight:700;
+  color:var(--home-navy);
+  letter-spacing:-.03em;
+  margin:0 0 14px;
+}
+.nd-hm-compare-panel ul{
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px 28px;
+}
+.nd-hm-compare-panel li{
+  display:flex;
+  gap:10px;
+  font-size:15px;
+  line-height:1.6;
+  color:var(--home-muted);
+  min-width:0;
+}
+.nd-hm-compare-panel li::before{
+  content:"\2713";
+  flex:0 0 auto;
+  font-weight:700;
+  color:var(--home-accent-text);
+  line-height:1.6;
+}
+.nd-hm-compare-fit{
+  margin:18px 0 0;
+  padding-top:16px;
+  border-top:1px solid var(--home-line-soft);
+  font-size:15px;
+  line-height:1.6;
+  color:var(--home-ink);
+  font-weight:600;
+}
+.nd-hm-compare-foot{
+  text-align:center;
+  max-width:60ch;
+  margin:20px auto 0;
+  font-size:15px;
+  line-height:1.6;
+  color:var(--home-muted);
+}
+.nd-hm-compare-foot a{
+  color:var(--home-accent-text);
+  font-weight:600;
+  text-decoration:none;
+}
+.nd-hm-compare-foot a:hover,
+.nd-hm-compare-foot a:focus-visible{
+  text-decoration:underline;
+}
+@media (max-width:640px){
+  .nd-hm-compare-panel{padding:22px 18px 20px}
+  .nd-hm-compare-panel ul{grid-template-columns:1fr}
+  .nd-hm-compare-tab{padding:10px 18px;font-size:14px}
+}
+
+/* Closing CTA band: slow bubbles drifting up behind the copy, decorative
+   only. The global reduced-motion rule kills the animation, leaving a few
+   static faint circles. */
+.nd-hm-cta-bubbles{
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+  border-radius:inherit;
+}
+.nd-hm-cta-bubbles i{
+  position:absolute;
+  bottom:-60px;
+  border-radius:50%;
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.10);
+  animation:nd-hm-bubble 16s linear infinite;
+}
+.nd-hm-cta-bubbles i:nth-child(1){left:6%;width:26px;height:26px;animation-duration:14s}
+.nd-hm-cta-bubbles i:nth-child(2){left:24%;width:14px;height:14px;animation-duration:18s;animation-delay:3s}
+.nd-hm-cta-bubbles i:nth-child(3){left:52%;width:34px;height:34px;animation-duration:12s;animation-delay:6s}
+.nd-hm-cta-bubbles i:nth-child(4){left:74%;width:18px;height:18px;animation-duration:17s;animation-delay:2s}
+.nd-hm-cta-bubbles i:nth-child(5){left:90%;width:22px;height:22px;animation-duration:15s;animation-delay:9s}
+@keyframes nd-hm-bubble{
+  from{transform:translateY(0)}
+  to{transform:translateY(-620px)}
+}
+/* The bubbles must sit behind the copy, and the band must clip them. */
+body.nd-homepage-match .nd-hm-section-dark{
+  position:relative;
+  overflow:hidden;
+}
+body.nd-homepage-match .nd-hm-section-dark .nd-hm-cta-inner{
+  position:relative;
+}
