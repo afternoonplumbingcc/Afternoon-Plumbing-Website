@@ -911,6 +911,12 @@ body.home-page .site-nav{position:fixed;
   margin-top:26px;padding-top:20px;
   border-top:1px solid rgba(255,255,255,.14);}
 .ap-footer-bottom span{margin-left:14px}
+.ap-footer-badges{display:flex;justify-content:center;margin-top:20px}
+.ap-footer-badges img{display:block}
+@media (max-width:900px){
+  .ap-footer-badges{margin-bottom:64px} /* shell badge clears the fixed laundry chip and call bar on phones and tablets */
+  .footer-contractorsranked-badge{margin-bottom:64px} /* same clearance for the bundle-rendered footer row added by the patch script */
+}
 @media (max-width:980px){.ap-hero{grid-template-columns:1fr}
 .ap-stat-card{left:0}
 .ap-rating-card{right:0}
@@ -1442,6 +1448,9 @@ body.home-page .site-nav{position:fixed;
       <p>&copy; 2026 Afternoon Plumbing LLC. All rights reserved.</p>
       <p><span>Licensed #17734</span> <span>Fully Insured</span></p>
     </div>
+    <div class="ap-footer-badges">
+      <a href="https://www.contractorsranked.com/plumbers/westminster-md" target="_blank" rel="noopener"><img src="https://www.contractorsranked.com/badges/contractors-ranked-listed-dark.svg" alt="Listed on ContractorsRanked" width="240" height="80" loading="lazy" style="border:0;max-width:100%;height:auto"></a>
+    </div>
   </footer>
 </div>
     </div>
@@ -1680,6 +1689,36 @@ body.home-page .site-nav{position:fixed;
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', run);
   setTimeout(run,300); setTimeout(run,1000); setTimeout(run,2200); setTimeout(run,4000);
+})();
+</script>
+
+<script>
+(function addContractorsRankedBadge(){
+  // The React bundle renders the homepage footer (footer with bg-[#0f2438]),
+  // overwriting the prerendered ap-footer shell, and can re-render late on slow
+  // connections. This script appends only, is keyed idempotent, and keeps a
+  // short settle loop so any late bundle mount or re-render gets the badge
+  // back: the dataset flag lives on the footer node, so a fresh node re-fires.
+  var BADGE='<a href="https://www.contractorsranked.com/plumbers/westminster-md" target="_blank" rel="noopener"><img src="https://www.contractorsranked.com/badges/contractors-ranked-listed-dark.svg" alt="Listed on ContractorsRanked" width="240" height="80" loading="lazy" style="border:0;max-width:100%;height:auto"></a>';
+  function run(){
+    var footers=[].slice.call(document.querySelectorAll('footer'));
+    var footer=footers.find(function(f){return (f.className||'').indexOf('bg-[#0f2438]')!==-1;});
+    if(!footer) return false;
+    if(footer.dataset.crBadge==='1'){
+      if(footer.querySelector('.footer-contractorsranked-badge')) return true;
+      footer.dataset.crBadge='';
+    }
+    var badge=document.createElement('div');
+    badge.className='footer-contractorsranked-badge';
+    badge.style.cssText='display:flex;justify-content:center;padding:22px 24px 0';
+    badge.innerHTML=BADGE;
+    footer.appendChild(badge);
+    footer.dataset.crBadge='1';
+    return true;
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', run);
+  var ticks=0;
+  var settle=setInterval(function(){ ticks++; run(); if(ticks>=50) clearInterval(settle); },700);
 })();
 </script>
 
