@@ -403,6 +403,16 @@
       }
       window.fbq('init', '4424110844582646');
       window.fbq('track', 'PageView');
+
+      // Microsoft Clarity ships from this same central loader so the snippet
+      // exists in one place, inheriting the same production gate and first
+      // interaction deferral: previews, the design sandbox, and local testing
+      // never contact clarity.ms, and the script never competes with first
+      // paint. The flag guards against a double injection.
+      if(!window.__afternoonClarityLoaded){
+        window.__afternoonClarityLoaded = true;
+        (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", "zvscc29lqv");
+      }
     };
 
     // First interaction wins.  The idle fallback guarantees the tags still
